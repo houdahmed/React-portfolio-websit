@@ -1,16 +1,35 @@
-import React from "react";
+import { useRef } from "react";
 import "./hero.css";
+import devAnimation from "../../../public/animation/developer skills.json";
+import Lottie from "lottie-react";
+import { motion } from "framer-motion";
 
 export default function Hero() {
+  // @ts-ignore
+  const lottieRef = useRef();
   return (
     <section className="hero flex">
       <div className="left-section ">
         <div className="parent-avatar flex">
-          <img src="./me.png" className="avatar" alt="" />
+          <motion.img
+            initial={{ transform: "scale(0)" }}
+            animate={{ transform: "scale(1.1)" }}
+            transition={{ damping: 6, type: "spring", stiffness: 100 }}
+            src="./me.png"
+            className="avatar"
+            alt=""
+          />
           <div className="icon-verified"></div>
         </div>
 
-        <h1 className="title">Full Stack Devloper.</h1>
+        <motion.h1
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 3 }}
+          className="title"
+        >
+          Full Stack Devloper.
+        </motion.h1>
         <p className="subtitle">
           I’m Ali Houdaifa, a software designer and entrepreneur based in Chlef
           City. I’m the founder and CEO of Planetaria, where we develop
@@ -24,10 +43,16 @@ export default function Hero() {
           <div className="icon icon-linkedin"></div>
         </div>
       </div>
-      <div className="right-section animation border">
-        animation
-        </div>
-
+      <div className="right-section animation ">
+        <Lottie
+          lottieRef={lottieRef}
+          className=""
+          onLoadedImages={() => {
+            lottieRef.current.setSpeed(0.5);
+          }}
+          animationData={devAnimation}
+        />
+      </div>
     </section>
   );
 }

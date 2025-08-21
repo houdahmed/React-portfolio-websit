@@ -1,11 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./header.css";
 export default function Header() {
   const [showModal, setshowModal] = useState(false);
-    const [theme, setTheme] = useState(
+  const [theme, setTheme] = useState(
     localStorage.getItem("currentMode") ?? "dark"
   );
-
+  useEffect(() => {
+    if (theme === "light") {
+      document.body.classList.remove("dark");
+      document.body.classList.add("light");
+    } else {
+      document.body.classList.remove("light");
+      document.body.classList.add("dark");
+    }
+  }, [theme]);
   return (
     <header className="flex">
       <button
@@ -15,7 +23,6 @@ export default function Header() {
         className="menu icon-menu flex"
       >
         {" "}
-      
       </button>
       <div />
       <nav>

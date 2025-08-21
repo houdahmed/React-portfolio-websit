@@ -1,6 +1,12 @@
 import React from "react";
 import "./contact.css";
+import Lottie from "lottie-react";
+import doneAnimation from "../../../public/animation/Success.json";
+import contactAnimation from "../../../public/animation/Email sent!.json";
+import { useForm, ValidationError } from "@formspree/react";
 export default function Contact() {
+  const [state, handleSubmit] = useForm("xovlonyk");
+
   return (
     <section className="contact-us">
       <h1 className="title">
@@ -12,8 +18,8 @@ export default function Contact() {
         something new.
       </p>
 
-      <div className="flex">
-        <form className="">
+      <div style={{ justifyContent: "space-between" }} className="flex">
+        <form onSubmit={handleSubmit} className="">
           <div className="flex">
             <label htmlFor="email">Email Address:</label>
             <input
@@ -23,14 +29,46 @@ export default function Contact() {
               name="email"
               id="email"
             />
+            <ValidationError
+              prefix="Email"
+              field="email"
+              errors={state.errors}
+            />
           </div>
           <div className="flex" style={{ marginTop: "24px" }}>
             <label htmlFor="message">Your message:</label>
-            <textarea name="" id="message"></textarea>
+            <textarea name="message" id="message"></textarea>
+            <ValidationError
+              prefix="Message"
+              field="message"
+              errors={state.errors}
+            />
           </div>
-          <button className="submit">submit</button>
+          <button type="submit" disabled={state.submitting} className="submit">
+            {state.submitting ? "Submitting ..." : "Submit"}
+          </button>
+
+          {state.succeeded && (
+            <p
+              className="flex"
+              style={{ fontSize: "18px", marginTop: "1.7rem" }}
+            >
+              <Lottie
+                loop={false}
+                style={{ height: 37 }}
+                animationData={doneAnimation}
+              />
+              Your message has been sent successfully 👌
+            </p>
+          )}
         </form>
-        <div className="animation border"></div>
+        <div className="animation">
+          <Lottie
+            className="contact-animation"
+            style={{ height: 355 }}
+            animationData={contactAnimation}
+          />
+        </div>
       </div>
     </section>
   );

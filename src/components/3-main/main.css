@@ -40,6 +40,9 @@ main section.left-section.flex button.active {
   border: 1px solid var(--blue);
 }
 
+.light main section.left-section.flex button.active {
+  border: 1px solid #000;
+}
 /* ===============================
    2. Right Section ==> Card
 ================================== */
@@ -62,9 +65,14 @@ main section.right-section.flex {
   );
 }
 
+.light .card,
+.light .card:hover {
+  border: none;
+}
+
 .card:hover {
   border: 1px solid var(--blue);
-  /* background-color: rgba(246, 246, 246); */
+  background-color: rgba(246, 246, 246);
   rotate: 1deg;
   scale: 1.01;
   cursor: pointer;
